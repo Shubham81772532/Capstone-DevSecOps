@@ -4,8 +4,8 @@ resource "aws_vpc" "hotstar_vpc" {
   enable_dns_support   = true
 
   tags = {
-   Name                                        = "hotstar-vpc"
-   "kubernetes.io/cluster/${var.cluster_name}" = "shared"
+    Name                                        = "hotstar-vpc"
+    "kubernetes.io/cluster/${var.cluster_name}" = "shared"
   }
 }
 

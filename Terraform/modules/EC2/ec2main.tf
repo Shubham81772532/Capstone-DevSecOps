@@ -31,7 +31,7 @@ resource "aws_instance" "hotstar_ec2" {
   tags = {
     Name = "hotstar-ec2"
   }
-  }
+}
 
 # ----------------------------
 # Elastic IP
