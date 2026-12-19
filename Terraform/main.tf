@@ -25,7 +25,7 @@ module "security_group" {
   vpc_id         = module.vpc.vpc_id
   sg_name        = "hotstar-sg"
   sg_description = "Hotstar Jenkins + SonarQube Security Group"
-  ssh_cidr       = ["0.0.0.0/0"]
+  ssh_cidr       = ["49.43.26.176/32"]
 }
 
 module "ec2" {
