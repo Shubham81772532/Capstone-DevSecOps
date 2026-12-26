@@ -18,6 +18,8 @@ resource "aws_instance" "hotstar_ec2" {
   key_name               = var.key_name
   vpc_security_group_ids = [var.security_group_id]
 
+  iam_instance_profile = var.iam_instance_profile
+
   associate_public_ip_address = true
 
   root_block_device {
