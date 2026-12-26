@@ -35,6 +35,8 @@ module "ec2" {
   subnet_id         = module.vpc.public_subnet_ids[0]
   key_name          = var.key_name
   security_group_id = module.security_group.security_group_id
+  # IAM Instance Profile for EKS Access
+  iam_instance_profile = aws_iam_instance_profile.ec2_eks_access.name
 }
 
 module "eks" {
