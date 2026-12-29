@@ -4,9 +4,9 @@
     path: /usr/local/bin/kubectl
   register: kubectl_bin
 
-- name: Download kubectl v1.33
+- name: Download kubectl v1.36.1
   get_url:
-    url: https://dl.k8s.io/release/v1.33.0/bin/linux/amd64/kubectl
+    url: https://dl.k8s.io/release/v1.36.1/bin/linux/amd64/kubectl
     dest: /usr/local/bin/kubectl
     mode: '0755'
   when: not kubectl_bin.stat.exists
