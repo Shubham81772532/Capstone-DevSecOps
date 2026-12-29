@@ -1,5 +1,7 @@
+
 apiVersion: argoproj.io/v1alpha1
 kind: Application
+
 metadata:
   name: monitoring
   namespace: argocd
@@ -7,16 +9,18 @@ metadata:
 spec:
   project: default
 
-  source:
-    repoURL: https://prometheus-community.github.io/helm-charts
-    chart: kube-prometheus-stack
-    targetRevision: 75.8.0
+  sources:
+    - repoURL: https://prometheus-community.github.io/helm-charts
+      chart: kube-prometheus-stack
+      targetRevision: 75.8.0
+      helm:
+        releaseName: monitoring
+        valueFiles:
+          - $values/monitoring/values.yaml
 
-    helm:
-      releaseName: monitoring
-
-      valueFiles:
-        - values.yaml
+    - repoURL: https://github.com/Shubham81772532/Capstone-DevSecOps.git
+      targetRevision: main
+      ref: values
 
   destination:
     server: https://kubernetes.default.svc
