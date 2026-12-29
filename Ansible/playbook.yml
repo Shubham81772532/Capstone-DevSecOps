@@ -12,7 +12,7 @@
     - { role: kubectl,         tags: ["kubectl"] }
     - { role: helm,            tags: ["helm"] }
     - { role: npm,             tags: ["npm"] }
-    
+    - { role: trivy,           tags: ["trivy"] }
 
     # Verification
     - { role: verify,          tags: ["verify"] }
